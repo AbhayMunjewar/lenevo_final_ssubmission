@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HealthMate AI — SDG 3</title>
+  {% load static %}
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{% static 'chatbot/css/style.css' %}"/>
+</head>
+<body>
+
+  <!-- Ambient background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">💚</span>
+      <span class="brand-name">HealthMate</span>
+    </div>
+
+    <div class="sdg-badge">
+      <span class="sdg-dot"></span>
+      UN SDG 3 · Good Health
+    </div>
+
+    <nav class="topic-nav">
+      <p class="nav-label">Quick Topics</p>
+      <button class="topic-btn active" data-topic="general">🩺 General Health</button>
+      <button class="topic-btn" data-topic="mental">🧠 Mental Health</button>
+      <button class="topic-btn" data-topic="nutrition">🥗 Nutrition</button>
+      <button class="topic-btn" data-topic="medication">💊 Medications</button>
+      <button class="topic-btn" data-topic="emergency">🚨 First Aid</button>
+      <button class="topic-btn" data-topic="fitness">🏃 Fitness</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="disclaimer">
+        <span class="disc-icon">⚠️</span>
+        <p>Not a substitute for professional medical advice. Always consult a doctor.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- HERO HEADER -->
+    <header class="hero">
+      <div class="hero-text">
+        <p class="hero-eyebrow">AI-Powered Health Assistant</p>
+        <h1 class="hero-title">Your health,<br/><span class="gradient-text">simplified.</span></h1>
+        <p class="hero-sub">Ask anything — symptoms, mental wellness, nutrition, first aid. HealthMate AI is here 24/7 to help you understand your health better.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">SDG</span>
+          <span class="stat-label">Goal 3</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">24/7</span>
+          <span class="stat-label">Available</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">AI</span>
+          <span class="stat-label">Powered</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CHAT SECTION -->
+    <section class="chat-section">
+
+      <!-- Suggested questions -->
+      <div class="suggestions" id="suggestions">
+        <p class="suggestions-label">Try asking →</p>
+        <div class="suggestion-chips">
+          <button class="chip" data-msg="What are the symptoms of diabetes?">Symptoms of diabetes?</button>
+          <button class="chip" data-msg="How do I manage anxiety naturally?">Managing anxiety</button>
+          <button class="chip" data-msg="What foods boost immunity?">Immunity boosting foods</button>
+          <button class="chip" data-msg="What should I do for a high fever?">High fever help</button>
+          <button class="chip" data-msg="How much water should I drink daily?">Daily water intake</button>
+          <button class="chip" data-msg="How do I do CPR?">How to do CPR?</button>
+        </div>
+      </div>
+
+      <!-- Chat window -->
+      <div class="chat-window" id="chatWindow">
+        <div class="message bot-message" id="welcomeMsg">
+          <div class="avatar bot-avatar">💚</div>
+          <div class="bubble">
+            <p>Hey! I'm <strong>HealthMate AI</strong> 👋</p>
+            <p>I'm here to help you with health questions — from symptoms and nutrition to mental wellness and first aid. What's on your mind today?</p>
+            <span class="msg-time">Just now</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typing indicator -->
+      <div class="typing-indicator" id="typingIndicator">
+        <div class="avatar bot-avatar">💚</div>
+        <div class="typing-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- Input bar -->
+      <div class="input-bar">
+        <div class="input-wrapper">
+          <textarea
+            id="userInput"
+            placeholder="Ask me anything about your health..."
+            rows="1"
+            maxlength="500"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" title="Send">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="{% static 'chatbot/js/app.js' %}"></script>
+</body>
+</html>
