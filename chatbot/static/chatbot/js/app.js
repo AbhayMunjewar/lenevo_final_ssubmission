@@ -51,7 +51,9 @@ function autoResize(el) {
 }
 
 function scrollToBottom() {
-  chatWindow.scrollTo({ top: chatWindow.scrollHeight, behavior: 'smooth' });
+  setTimeout(() => {
+    chatWindow.scrollTo({ top: chatWindow.scrollHeight, behavior: 'smooth' });
+  }, 50);
 }
 
 // ─── RENDER MESSAGES ─────────────────────────────────────
@@ -69,12 +71,33 @@ function appendMessage(role, text) {
   const bubble = document.createElement('div');
   bubble.classList.add('bubble');
 
-  // Use text nodes so user/model content cannot inject HTML into the page.
-  text.split('\n').filter(line => line.trim()).forEach(line => {
-    const paragraph = document.createElement('p');
-    paragraph.textContent = line;
-    bubble.appendChild(paragraph);
-  });
+  if (isBot && typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
+    try {
+      // Parse markdown and sanitize HTML to prevent XSS
+      const rawHtml = marked.parse(text);
+      const cleanHtml = DOMPurify.sanitize(rawHtml);
+      
+      const mdContainer = document.createElement('div');
+      mdContainer.className = 'markdown-content';
+      mdContainer.innerHTML = cleanHtml;
+      bubble.appendChild(mdContainer);
+    } catch (e) {
+      console.error('Markdown parsing failed, falling back to plain text:', e);
+      text.split('\n').filter(line => line.trim()).forEach(line => {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = line;
+        bubble.appendChild(paragraph);
+      });
+    }
+  } else {
+    // Use text nodes for user message or if libraries failed to load
+    text.split('\n').filter(line => line.trim()).forEach(line => {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = line;
+      bubble.appendChild(paragraph);
+    });
+  }
+
   const time = document.createElement('span');
   time.className = 'msg-time';
   time.textContent = getTime();
@@ -177,7 +200,10 @@ async function sendMessage() {
 
 // ─── INPUT EVENTS ─────────────────────────────────────────
 
-userInput.addEventListener('input', () => autoResize(userInput));
+userInput.addEventListener('input', () => {
+  autoResize(userInput);
+  scrollToBottom();
+});
 
 userInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey) {

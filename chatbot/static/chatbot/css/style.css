@@ -34,7 +34,8 @@ body {
   background: var(--bg);
   color: var(--text-primary);
   font-family: var(--font-body);
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   overflow: hidden;
   position: relative;
@@ -364,6 +365,67 @@ body {
 .bubble p { margin-bottom: 8px; }
 .bubble p:last-of-type { margin-bottom: 0; }
 .bubble strong { color: var(--green-light); }
+
+/* --- MARKDOWN STYLING INSIDE BUBBLES --- */
+.bubble ul, .bubble ol {
+  margin-left: 20px;
+  margin-bottom: 10px;
+}
+.bubble li {
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+.bubble h1, .bubble h2, .bubble h3, .bubble h4, .bubble h5, .bubble h6 {
+  font-family: var(--font-display);
+  color: var(--green-light);
+  margin-top: 14px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.bubble h1 { font-size: 1.3rem; }
+.bubble h2 { font-size: 1.2rem; }
+.bubble h3 { font-size: 1.1rem; }
+.bubble h4, .bubble h5, .bubble h6 { font-size: 1rem; }
+.bubble a {
+  color: var(--green-light);
+  text-decoration: underline;
+  transition: color var(--transition);
+}
+.bubble a:hover {
+  color: var(--green-core);
+}
+.bubble code {
+  font-family: monospace;
+  background: rgba(0, 200, 83, 0.12);
+  border: 1px solid rgba(0, 200, 83, 0.2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: var(--green-light);
+}
+.bubble pre {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  margin: 12px 0;
+}
+.bubble pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+.bubble blockquote {
+  border-left: 3px solid var(--green-core);
+  padding-left: 12px;
+  color: var(--text-muted);
+  margin: 10px 0;
+  font-style: italic;
+}
 
 .msg-time {
   display: block;
